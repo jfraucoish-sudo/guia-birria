@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Caldo de Birria — Taquería Hernández</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crema: #F5EDD6;
+    --cafe: #2C1A0E;
+    --naranja: #D4521A;
+    --naranja-light: #F07340;
+    --rojo: #C0392B;
+    --verde: #1A6B3A;
+    --amarillo: #E8A020;
+    --cafe-medio: #5C3317;
+    --cafe-claro: #8B5E3C;
+    --bg: #1A0D06;
+    --card: #2A1508;
+    --card2: #341A0A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--crema);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .header {
+    background: var(--naranja);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(0,0,0,0.07) 20px,
+      rgba(0,0,0,0.07) 40px
+    );
+  }
+  .header-inner {
+    position: relative;
+    z-index: 1;
+    padding: 28px 24px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .flame-icon {
+    font-size: 48px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+    animation: flicker 1.8s ease-in-out infinite;
+  }
+  @keyframes flicker {
+    0%,100% { transform: scale(1) rotate(-1deg); }
+    50% { transform: scale(1.05) rotate(1deg); }
+  }
+  .header-text h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .header-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 8px 14px;
+    text-align: center;
+  }
+  .header-badge .liters {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: #fff;
+    line-height: 1;
+  }
+  .header-badge .liters-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.5px;
+  }
+
+  /* Tabs nav */
+  .tabs-nav {
+    display: flex;
+    background: var(--cafe);
+    border-bottom: 2px solid var(--naranja);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 14px 10px;
+    background: none;
+    border: none;
+    color: rgba(245,237,214,0.5);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    position: relative;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    color: var(--naranja-light);
+  }
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--naranja-light);
+  }
+  .tab-btn:hover:not(.active) {
+    color: var(--crema);
+  }
+
+  /* Content */
+  .content {
+    padding: 20px 16px 40px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Section title */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    color: var(--naranja-light);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title span { font-size: 26px; }
+
+  /* Step cards */
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+
+  .step-card {
+    background: var(--card);
+    border: 1px solid rgba(212,82,26,0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .step-card:hover { border-color: rgba(212,82,26,0.5); }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .step-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--naranja);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(212,82,26,0.4);
+  }
+  .step-number.verde { background: var(--verde); box-shadow: 0 2px 8px rgba(26,107,58,0.4); }
+  .step-number.rojo { background: var(--rojo); box-shadow: 0 2px 8px rgba(192,57,43,0.4); }
+  .step-number.amarillo { background: var(--amarillo); box-shadow: 0 2px 8px rgba(232,160,32,0.4); }
+
+  .step-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--crema);
+    flex: 1;
+  }
+  .step-subtitle {
+    font-size: 12px;
+    color: rgba(245,237,214,0.55);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+  .step-chevron {
+    color: var(--cafe-claro);
+    font-size: 18px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .step-card.open .step-chevron { transform: rotate(180deg); }
+
+  .step-body {
+    display: none;
+    padding: 0 16px 16px 66px;
+  }
+  .step-card.open .step-body { display: block; }
+
+  .step-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-body ul li {
+    font-size: 14px;
+    color: rgba(245,237,214,0.85);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .step-body ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--naranja-light);
+    font-weight: 600;
+  }
+  .step-body .tip {
+    margin-top: 10px;
+    background: rgba(212,82,26,0.12);
+    border-left: 3px solid var(--naranja);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: rgba(245,237,214,0.8);
+    line-height: 1.5;
+  }
+  .step-body .tip strong { color: var(--naranja-light); }
+
+  /* Alert card */
+  .alert-card {
+    background: rgba(192,57,43,0.15);
+    border: 1px solid rgba(192,57,43,0.4);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .alert-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: #E74C3C;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .alert-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .alert-card ul li {
+    font-size: 14px;
+    color: rgba(245,237,214,0.85);
+    padding-left: 20px;
+    position: relative;
+  }
+  .alert-card ul li::before {
+    content: '✕';
+    position: absolute;
+    left: 0;
+    color: #E74C3C;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* Temp meter */
+  .temp-meter {
+    background: var(--card);
+    border: 1px solid rgba(212,82,26,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .temp-meter h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--crema);
+    margin-bottom: 16px;
+  }
+  .temp-zones { display: flex; flex-direction: column; gap: 8px; }
+  .temp-zone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  .temp-zone.danger { background: rgba(192,57,43,0.2); border: 1px solid rgba(192,57,43,0.3); }
+  .temp-zone.warning { background: rgba(232,160,32,0.15); border: 1px solid rgba(232,160,32,0.3); }
+  .temp-zone.safe { background: rgba(26,107,58,0.2); border: 1px solid rgba(26,107,58,0.3); }
+  .temp-range {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    min-width: 90px;
+  }
+  .temp-zone.danger .temp-range { color: #E74C3C; }
+  .temp-zone.warning .temp-range { color: var(--amarillo); }
+  .temp-zone.safe .temp-range { color: #2ECC71; }
+  .temp-desc { font-size: 13px; color: rgba(245,237,214,0.8); line-height: 1.4; }
+  .temp-desc strong { display: block; font-size: 14px; color: var(--crema); margin-bottom: 2px; }
+
+  /* Protocolo timeline */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--naranja), var(--cafe-claro));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -20px;
+    top: 10px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--naranja);
+    border: 2px solid var(--bg);
+  }
+  .timeline-card {
+    background: var(--card);
+    border: 1px solid rgba(212,82,26,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .timeline-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--naranja-light);
+    margin-bottom: 4px;
+  }
+  .timeline-action {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--crema);
+    margin-bottom: 6px;
+  }
+  .timeline-detail {
+    font-size: 13px;
+    color: rgba(245,237,214,0.65);
+    line-height: 1.5;
+  }
+
+  /* Checklist */
+  .checklist { display: flex; flex-direction: column; gap: 10px; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--card);
+    border: 1px solid rgba(245,237,214,0.08);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .check-item:hover { border-color: rgba(212,82,26,0.3); }
+  .check-item.checked { 
+    background: rgba(26,107,58,0.15);
+    border-color: rgba(26,107,58,0.4);
+  }
+  .check-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid var(--cafe-claro);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+  .check-item.checked .check-box {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: #fff;
+  }
+  .check-text { flex: 1; }
+  .check-text strong {
+    display: block;
+    font-size: 14px;
+    color: var(--crema);
+    margin-bottom: 3px;
+  }
+  .check-text span {
+    font-size: 12px;
+    color: rgba(245,237,214,0.55);
+  }
+  .check-item.checked .check-text strong { color: rgba(245,237,214,0.6); text-decoration: line-through; }
+
+  .reset-btn {
+    margin-top: 16px;
+    width: 100%;
+    padding: 12px;
+    background: none;
+    border: 1px solid rgba(212,82,26,0.4);
+    border-radius: 8px;
+    color: var(--naranja-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { background: rgba(212,82,26,0.1); }
+
+  /* Progress bar */
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(245,237,214,0.5);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .progress-bar {
+    height: 4px;
+    background: rgba(245,237,214,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--verde);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+
+  /* Info cards */
+  .info-grid { display: flex; flex-direction: column; gap: 12px; }
+  .info-card {
+    background: var(--card);
+    border: 1px solid rgba(245,237,214,0.08);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .info-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--naranja-light);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-card p {
+    font-size: 13px;
+    color: rgba(245,237,214,0.75);
+    line-height: 1.6;
+  }
+  .info-card p + p { margin-top: 8px; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    color: rgba(245,237,214,0.25);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="flame-icon">🔥</div>
+    <div class="header-text">
+      <h1>Caldo de Birria</h1>
+      <p>Guía de manejo para el personal — Taquería Hernández</p>
+    </div>
+    <div class="header-badge">
+      <div class="liters">40L</div>
+      <div class="liters-label">por día</div>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs-nav">
+  <button class="tab-btn active" onclick="switchTab('protocolo', this)">Protocolo</button>
+  <button class="tab-btn" onclick="switchTab('temperatura', this)">Temperatura</button>
+  <button class="tab-btn" onclick="switchTab('peligros', this)">Errores</button>
+  <button class="tab-btn" onclick="switchTab('checklist', this)">Checklist</button>
+</nav>
+
+<div class="content">
+
+  <!-- TAB: PROTOCOLO -->
+  <div id="tab-protocolo" class="tab-panel active">
+    <div class="section-title"><span>📋</span> Protocolo del día</div>
+
+    <!-- Diagrama de dos ollas -->
+    <div style="background:var(--card);border:1px solid rgba(212,82,26,0.2);border-radius:12px;padding:16px;margin-bottom:16px;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:rgba(245,237,214,0.4);font-weight:600;margin-bottom:12px;">Flujo de las dos ollas</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="flex:1;background:rgba(26,107,58,0.2);border:1px solid rgba(26,107,58,0.4);border-radius:10px;padding:12px;text-align:center;">
+          <div style="font-size:22px;margin-bottom:4px;">🧊</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:16px;color:#2ECC71;letter-spacing:1px;">Olla madre</div>
+          <div style="font-size:11px;color:rgba(245,237,214,0.5);margin-top:2px;">En nevera — 40L</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;">
+          <div style="font-size:10px;color:rgba(245,237,214,0.4);text-align:center;max-width:60px;line-height:1.3;">hervir aparte primero</div>
+          <div style="font-size:20px;color:var(--naranja-light);">→</div>
+        </div>
+        <div style="flex:1;background:rgba(212,82,26,0.15);border:1px solid rgba(212,82,26,0.4);border-radius:10px;padding:12px;text-align:center;">
+          <div style="font-size:22px;margin-bottom:4px;">🔥</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--naranja-light);letter-spacing:1px;">Olla servicio</div>
+          <div style="font-size:11px;color:rgba(245,237,214,0.5);margin-top:2px;">En fogón — máx 5L</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;background:rgba(232,160,32,0.1);border:1px solid rgba(232,160,32,0.3);border-radius:8px;padding:10px 12px;">
+        <div style="font-size:12px;color:var(--amarillo);font-weight:600;margin-bottom:4px;">⚠ Regla crítica</div>
+        <div style="font-size:13px;color:rgba(245,237,214,0.8);line-height:1.5;">Nunca agregar caldo frío de nevera directo a la olla de servicio activa. Siempre calentar aparte hasta hervir primero.</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-time">Al iniciar el servicio</div>
+          <div class="timeline-action">Hervir la porción inicial — mínimo 5 minutos</div>
+          <div class="timeline-detail">Sacar la porción necesaria de nevera. Hervir fuerte en fogón antes de pasar a la olla de servicio. Verificar olor, color y textura antes de servir. Aunque huela bien, siempre hervir.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-time">Durante el servicio — regla de reposición</div>
+          <div class="timeline-action">Reponer cuando llegue a 2L — o cada 2.5 horas</div>
+          <div class="timeline-detail">
+            <strong style="color:var(--naranja-light);display:block;margin-bottom:6px;">Dos disparadores, el que llegue primero:</strong>
+            1. Cuando la olla de servicio baje a ~2 litros → reponer<br>
+            2. Si en 2.5 horas no ha bajado a 2L → reponer igual<br><br>
+            <strong style="color:var(--naranja-light);display:block;margin-bottom:4px;">Cómo reponer:</strong>
+            Sacar porción de nevera → hervir aparte → agregar a olla de servicio. Nunca mezclar frío con caliente directo.
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-time">Durante el servicio — temperatura</div>
+          <div class="timeline-action">Caldo burbujeando levemente siempre</div>
+          <div class="timeline-detail">El burbujeo leve es la señal visual de zona segura (+70°C). Si deja de burbujear, subir el fuego. No es necesario que hierva fuerte — el burbujeo suave es suficiente y no degrada el caldo.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--amarillo)"></div>
+        <div class="timeline-card">
+          <div class="timeline-time">Al terminar el servicio</div>
+          <div class="timeline-action">Hervir + baño de hielo inmediato</div>
+          <div class="timeline-detail">
+            1. Hervir el caldo restante 5 minutos antes de apagar.<br>
+            2. Meter la olla en recipiente grande con agua fría.<br>
+            3. Agregar <strong style="color:var(--naranja-light)">2–3 bolsas de hielo</strong> al agua del baño.<br>
+            4. Revolver el caldo cada 10 minutos.<br>
+            5. Meta: bajar a menos de 21°C en 2 horas.<br><br>
+            <span style="color:rgba(245,237,214,0.55);font-size:13px;">Tener las bolsas de hielo listas antes de apagar — cada minuto que el caldo pasa caliente sin enfriar cuenta.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--verde)"></div>
+        <div class="timeline-card">
+          <div class="timeline-time">Al refrigerar</div>
+          <div class="timeline-action">Dividir en 2 recipientes herméticos</div>
+          <div class="timeline-detail">Nunca guardar los 40L en la olla entera — se demora horas en enfriarse. Dividir en 2 recipientes de ~20L. Tapar, etiquetar con fecha. Máximo 3–4 días en nevera.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB: TEMPERATURA -->
+  <div id="tab-temperatura" class="tab-panel">
+    <div class="section-title"><span>🌡️</span> Zonas de temperatura</div>
+
+    <div class="temp-meter">
+      <h3>¿A qué temperatura debe estar el caldo?</h3>
+      <div class="temp-zones">
+        <div class="temp-zone danger">
+          <div class="temp-range">4°–60°C</div>
+          <div class="temp-desc">
+            <strong>⚠️ Zona de peligro</strong>
+            Las bacterias se multiplican rápido. Nunca dejar el caldo en este rango por más de 2 horas en total.
+          </div>
+        </div>
+        <div class="temp-zone warning">
+          <div class="temp-range">60°–70°C</div>
+          <div class="temp-desc">
+            <strong>Precaución</strong>
+            Zona intermedia. No es segura para servicio prolongado. Subir el fuego para llegar a zona segura.
+          </div>
+        </div>
+        <div class="temp-zone safe">
+          <div class="temp-range">+70°C</div>
+          <div class="temp-desc">
+            <strong>✓ Zona segura — servicio</strong>
+            El caldo debe estar aquí durante todo el servicio. El burbujeo leve es señal visual de que estás en zona segura.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-number">1</div>
+          <div>
+            <div class="step-title">¿Cómo saber si el caldo está en zona segura?</div>
+            <div class="step-subtitle">Sin termómetro</div>
+          </div>
+          <div class="step-chevron">▾</div>
+        </div>
+        <div class="step-body">
+          <ul>
+            <li>El caldo debe burbujear levemente de forma constante</li>
+            <li>Si ves vapor pero no burbujas, probablemente está entre 60–70°C — subir el fuego</li>
+            <li>Si no hay vapor ni burbujas, está por debajo de 60°C — peligro, subir fuego inmediatamente</li>
+          </ul>
+          <div class="tip"><strong>Con termómetro:</strong> Lo ideal es medir al inicio, a la mitad del servicio y al cerrar. Termómetros de sonda cuestan $15.000–25.000 COP y eliminan el "creo que está bien".</div>
+        </div>
+      </div>
+
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-number verde">3</div>
+          <div>
+            <div class="step-title">¿Por qué hay que tapar correctamente?</div>
+            <div class="step-subtitle">Pérdida de calor</div>
+          </div>
+          <div class="step-chevron">▾</div>
+        </div>
+        <div class="step-body">
+          <ul>
+            <li>Destapar constantemente baja la temperatura del caldo más rápido</li>
+            <li>Una tapa con orificios o entreabierta es mejor que completamente abierta</li>
+            <li>Usar cucharón dedicado al caldo — no el mismo de otros preparados</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: ERRORES -->
+  <div id="tab-peligros" class="tab-panel">
+    <div class="section-title"><span>🚫</span> Errores comunes</div>
+
+    <div class="alert-card">
+      <h3>⛔ Nunca hacer esto</h3>
+      <ul>
+        <li>Agregar caldo frío de nevera directo a la olla de servicio caliente</li>
+        <li>Dejar el caldo enfriando en la olla grande sin baño de hielo</li>
+        <li>Guardar los 40L en un solo recipiente en la nevera</li>
+        <li>Recalentar el caldo del día anterior sin hervir primero</li>
+        <li>Usar recipientes plásticos rayados o de mala calidad</li>
+        <li>Dejar el caldo tapado y caliente sobre la estufa apagada por horas</li>
+        <li>Probar con el dedo o con utensilio que tocó otras cosas</li>
+      </ul>
+    </div>
+
+    <div class="steps">
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-number rojo">!</div>
+          <div>
+            <div class="step-title">¿Cómo sé si el caldo ya se dañó?</div>
+            <div class="step-subtitle">Señales de alerta</div>
+          </div>
+          <div class="step-chevron">▾</div>
+        </div>
+        <div class="step-body">
+          <ul>
+            <li><strong>Olor agrio o fermentado</strong> — no es el olor normal del chile y especias</li>
+            <li><strong>Espuma turbia</strong> al hervir — no la espuma normal de las proteínas</li>
+            <li><strong>Textura viscosa</strong> o babosa en el caldo</li>
+            <li><strong>Sabor rancio</strong> o diferente al usual</li>
+            <li><strong>Color más oscuro</strong> de lo normal, apagado</li>
+          </ul>
+          <div class="tip"><strong>Si tienes duda, botarlo.</strong> El caldo dañado no se arregla hirviendo más. Una intoxicación de clientes es mucho más costosa que 40L de caldo.</div>
+        </div>
+      </div>
+
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-number" style="background:var(--cafe-claro)">?</div>
+          <div>
+            <div class="step-title">¿El caldo de un día sirve para el siguiente?</div>
+            <div class="step-subtitle">Caldo madre — técnica Tijuana</div>
+          </div>
+          <div class="step-chevron">▾</div>
+        </div>
+        <div class="step-body">
+          <ul>
+            <li>Sí, si se conserva bien es aún mejor — acumula sabor</li>
+            <li>Filtrar el caldo al terminar el servicio</li>
+            <li>Hervir fuerte 5 minutos antes de guardar</li>
+            <li>Mezclar máx 50% caldo viejo con caldo nuevo al día siguiente</li>
+            <li>Hervir toda la mezcla antes de servir</li>
+          </ul>
+          <div class="tip"><strong>Clave:</strong> Este método solo funciona si el enfriamiento y almacenamiento se hicieron correctamente. Si hubo algún error en la cadena de frío, no reutilizar.</div>
+        </div>
+      </div>
+
+      <div class="step-card" onclick="toggleStep(this)">
+        <div class="step-header">
+          <div class="step-number verde">✓</div>
+          <div>
+            <div class="step-title">¿Qué recipientes usar?</div>
+            <div class="step-subtitle">Materiales seguros</div>
+          </div>
+          <div class="step-chevron">▾</div>
+        </div>
+        <div class="step-body">
+          <ul>
+            <li><strong>Acero inoxidable</strong> — lo mejor, fácil de lavar, no absorbe olores ni bacterias</li>
+            <li><strong>Polipropileno PP5</strong> — buscar el número 5 en el fondo del recipiente</li>
+            <li>Que sean herméticos con tapa que cierre bien</li>
+            <li>Sin rayaduras visibles — si está rayado, cambiar</li>
+          </ul>
+          <div class="tip"><strong>Evitar:</strong> Plásticos sin marcación, recipientes de mala procedencia, olla de aluminio sin revestimiento para almacenar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: CHECKLIST -->
+  <div id="tab-checklist" class="tab-panel">
+    <div class="section-title"><span>✅</span> Checklist diario</div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progreso del turno</span>
+        <span id="progress-text">0 / 10</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="checklist" id="checklist">
+
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:rgba(245,237,214,0.35);margin-bottom:4px;font-weight:600;">🌅 Apertura</div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Hervir el caldo mínimo 5 minutos</strong>
+          <span>Antes de probar o servir — aunque huela bien</span>
+        </div>
+      </div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Verificar olor, color y textura</strong>
+          <span>Si algo huele agrio o rancio → no servir, avisar al supervisor</span>
+        </div>
+      </div>
+
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:rgba(245,237,214,0.35);margin:12px 0 4px;font-weight:600;">⏱️ Durante el servicio</div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Caldo burbujeando levemente siempre</strong>
+          <span>Si deja de burbujear → subir el fuego de inmediato</span>
+        </div>
+      </div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Reponer cuando baje a ~2 litros</strong>
+          <span>O si en 2.5h no ha bajado a 2L → reponer igual</span>
+        </div>
+      </div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Hervir aparte antes de reponer</strong>
+          <span>Nunca agregar caldo frío de nevera directo a la olla caliente</span>
+        </div>
+      </div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Cucharón dedicado al caldo</strong>
+          <span>No usar el mismo utensilio para otras preparaciones</span>
+        </div>
+      </div>
+
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:rgba(245,237,214,0.35);margin:12px 0 4px;font-weight:600;">🌙 Cierre</div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Hervir el caldo 5 minutos antes de apagar</strong>
+          <span>No apagar sin hervir primero</span>
+        </div>
+      </div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Baño de hielo inmediato</strong>
+          <span>Olla en recipiente grande con agua fría + 2–3 bolsas de hielo. Tenerlas listas antes de apagar.</span>
+        </div>
+      </div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Revolver el caldo cada 10 minutos</strong>
+          <span>Hasta bajar de 21°C — aprox. 2 horas con baño de hielo</span>
+        </div>
+      </div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Dividir en 2 recipientes herméticos</strong>
+          <span>~20L cada uno. Nunca guardar en la olla entera.</span>
+        </div>
+      </div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-text">
+          <strong>Etiquetar con fecha y refrigerar</strong>
+          <span>Máx 3–4 días en nevera. Congelar si va a pasar de eso.</span>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="reset-btn" onclick="resetChecklist()">↺ Reiniciar checklist</button>
+  </div>
+
+</div>
+
+<div class="footer">Taquería Hernández · Guía interna de cocina</div>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleStep(card) {
+    card.classList.toggle('open');
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('checked');
+    if (item.classList.contains('checked')) {
+      item.querySelector('.check-box').textContent = '✓';
+    } else {
+      item.querySelector('.check-box').textContent = '';
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.check-item');
+    const done = document.querySelectorAll('.check-item.checked');
+    const pct = (done.length / all.length) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = done.length + ' / ' + all.length;
+    if (done.length === all.length && all.length > 0) {
+      document.getElementById('progress-fill').style.background = '#2ECC71';
+    } else {
+      document.getElementById('progress-fill').style.background = 'var(--verde)';
+    }
+  }
+
+  function resetChecklist() {
+    document.querySelectorAll('.check-item').forEach(item => {
+      item.classList.remove('checked');
+      item.querySelector('.check-box').textContent = '';
+    });
+    updateProgress();
+  }
+</script>
+
+</body>
+</html>
